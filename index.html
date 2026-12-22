@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" translate="no"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://lnbovtrlfuxfgxzmyvkd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="google" content="notranslate"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#13402F"><title>Cierro · Panel de control</title><link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bosque:#13402F;--meta:#2FBF71;--crema:#F5F7F2;--oliva:#56615A;--sup:#fff;--borde:#DDE5DA;--suave:#D7F2E2;--critico:#B42318;--critico-s:#FDE8E4;--alerta:#8A4E05;--alerta-s:#FDF0D9;--ft:"Manrope",system-ui,sans-serif;--fx:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--crema);color:var(--bosque);font:15px/1.5 var(--fx)}[hidden]{display:none!important}
+h1,h2{font-family:var(--ft);margin:0;line-height:1.15}h1{font-size:clamp(25px,3.4vw,32px)}h2{font-size:17px;overflow-wrap:anywhere}p{margin:0}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--meta);outline-offset:2px}.sec{color:var(--oliva)}.peq{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.marca{display:flex;align-items:center;gap:10px;font:800 21px/1.1 var(--ft)}.marca img{width:36px;height:36px}.marca small{display:block;font:600 12px var(--fx);color:var(--oliva);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--borde);background:var(--sup);font-weight:700;cursor:pointer}
+.btn.primario{background:var(--bosque);border-color:var(--bosque);color:#fff}.btn.peligro{color:var(--critico)}.btn[disabled]{opacity:.55;cursor:default}
+.tarjeta{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}input,textarea{font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--borde);border-radius:12px;background:#fff;width:100%}
+#entrar{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}#entrar form{width:min(100%,400px);gap:16px;padding:24px}
+.msg{border-radius:12px;padding:11px 14px;font-weight:600;font-size:14px;background:var(--suave)}.msg.mal{background:var(--critico-s);color:var(--critico)}.msg:empty{display:none}
+.lado{position:fixed;inset:0 auto 0 0;width:250px;background:var(--sup);border-right:1px solid var(--borde);padding:18px 14px;display:flex;flex-direction:column;gap:18px}
+.nav{display:flex;flex-direction:column;gap:4px}.nav button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;font-weight:600;cursor:pointer}
+.nav button[aria-current=page]{background:var(--bosque);color:#fff}.cuenta{margin-left:auto;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--alerta-s);color:var(--alerta);font:700 12px/24px var(--fx);text-align:center}
+.yo{margin-top:auto;border-top:1px solid var(--borde);padding-top:12px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+main{margin-left:250px;padding:22px clamp(14px,3vw,40px) 60px;max-width:1080px;display:flex;flex-direction:column;gap:16px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.cab p{margin-top:5px}
+.pest{display:flex;flex-wrap:wrap;gap:6px}.pest button{min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid var(--borde);background:var(--sup);font-weight:700;cursor:pointer}.pest button[aria-pressed=true]{background:var(--bosque);border-color:var(--bosque);color:#fff}
+.lista{display:flex;flex-direction:column;gap:12px}.entre{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.entre .num{flex:none;font:800 19px var(--ft)}
+.mot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-top:1px solid var(--borde);padding-top:10px;font-size:14px}
+.chip{display:inline-flex;align-items:center;min-height:25px;padding:3px 10px;border-radius:13px;line-height:1.3;background:var(--suave);font-size:12.5px;font-weight:700}.chip.al{background:var(--alerta-s);color:var(--alerta)}.chip.cr{background:var(--critico-s);color:var(--critico)}.chip.gr{background:var(--crema);color:var(--oliva)}
+.acc{display:flex;flex-wrap:wrap;gap:8px}details summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.lin{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--borde);font-size:14px}.lin span{overflow-wrap:anywhere}
+.nota{background:var(--crema);border-radius:12px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}.destaca{border:2px solid var(--meta)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bosque);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100vw - 28px);width:max-content;z-index:9}.toast.mal{background:var(--critico)}
+.prueba{background:var(--alerta-s);color:var(--alerta);border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600}
+@media(max-width:820px){.lado{position:static;width:auto;border-right:0;border-bottom:1px solid var(--borde);padding:12px 14px;gap:10px}.nav{flex-direction:row;flex-wrap:wrap}.nav button{min-height:44px}.yo{margin:0;flex-direction:row;align-items:center;justify-content:space-between}main{margin:0}.acc .btn{flex:1}}
+main,.lista,.tarjeta,article{max-width:100%}main{width:auto}@media(max-width:820px){main{max-width:100vw}}.lin .num{white-space:normal;text-align:right;flex:none;max-width:86px}
+</style></head><body>
+<div id="entrar" hidden><form class="tarjeta" id="f"><div class="marca"><img src="icono.svg" alt=""><span>Cierro<small>Panel de control</small></span></div>
+<label>Correo<input id="correo" type="email" autocomplete="username" required></label><label>Clave<input id="clave" type="password" autocomplete="current-password" required></label>
+<div class="msg mal" id="em" role="alert"></div><button class="btn primario" id="eb">Entrar</button><span class="peq sec">¿Olvidaste tu clave? Pídele al administrador que la restablezca.</span></form></div>
+<div id="app" hidden><aside class="lado"><div class="marca"><img src="icono.svg" alt=""><span>Cierro<small id="emp"></small></span></div><nav class="nav" id="nav" aria-label="Menú"></nav>
+<div class="yo"><span id="quien"></span><button class="btn" id="salir">Salir</button></div></aside>
+<main><div class="prueba">Servidor de prueba: solo datos inventados.</div><div id="v" class="lista" style="gap:16px"></div></main></div>
+<script>
+(()=>{"use strict";
+const URL0="https://lnbovtrlfuxfgxzmyvkd.supabase.co",LLAVE="sb_publishable_G24ZrtuQXSyS_1yhVSNGUA_rReXk-HA",VERSION="0.1";
+const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MOT={fuera_corte:"Fuera de corte",sobrecupo:"Sobrecupo",cartera_vencida:"Cartera vencida",anulacion:"Anular pedido de un mes anterior"},ROL={asesor:"Asesor",jefe_comercial:"Jefe comercial",jefe_cartera:"Jefe de cartera",gerente:"Gerente",administrador:"Administrador"};
+const DUENO=m=>m==="fuera_corte"||m==="anulacion"?"jefe_comercial":"jefe_cartera",puedo=m=>S.yo.rol==="gerente"||S.yo.rol===DUENO(m);
+const pesos=n=>"$"+Math.round(Number(n)||0).toLocaleString("es-CO"),dia=f=>f?new Date(String(f).slice(0,10)+"T12:00:00").toLocaleDateString("es-CO",{day:"numeric",month:"short",year:"numeric"}):"",hora=f=>f?new Date(f).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"";
+/* la sesión vive solo en esta pestaña: al cerrarla hay que volver a entrar */
+const G={leer(){try{return JSON.parse(sessionStorage.getItem("cierro-panel"))}catch{return null}},poner(x){try{x?sessionStorage.setItem("cierro-panel",JSON.stringify(x)):sessionStorage.removeItem("cierro-panel")}catch{}}};
+const S={ses:G.leer(),yo:null,vista:"aut",tab:"pend",cas:[],hist:null,rech:null,com:"",gen:0,foco:new URLSearchParams(location.search).get("pedido")};
+class Err extends Error{constructor(m,c){super(m);this.c=c}}
+async function http(ruta,o={}){let r;try{r=await fetch(URL0+ruta,{...o,headers:{apikey:LLAVE,"Content-Type":"application/json",...o.headers}})}catch{throw new Err("No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.","red")}
+ let t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch{}if(!r.ok)throw Object.assign(new Err(j?.message||j?.msg||"El servidor respondió con un error.",j?.code||j?.error_code||r.status),{s:r.status});return j}
+function sesion(j){S.ses={a:j.access_token,r:j.refresh_token,v:Date.now()+(j.expires_in||3600)*1000};G.poner(S.ses)}
+let renov=null;function renovar(){return renov||(renov=http("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:S.ses?.r})}).then(sesion).finally(()=>renov=null))}
+async function api(ruta,o={}){if(!S.ses)throw new Err("Tu sesión terminó.","ses");const una=()=>http("/rest/v1/"+ruta,{...o,headers:{Authorization:"Bearer "+S.ses.a}});
+ try{if(S.ses.v-Date.now()<6e4)await renovar();try{return await una()}catch(x){if(x.s!==401)throw x;await renovar();return await una()}}
+ catch(x){if(x.c==="red"||x.s&&x.s!==401&&!String(x.c).includes("refresh")&&x.s!==400)throw x;if(x.s===400&&!/refresh|session/i.test(x.message+x.c))throw x;fuera("Tu sesión terminó. Entra de nuevo.");throw new Err("","ses")}}
+function fuera(m=""){S.gen++;S.ses=null;S.yo=null;S.cas=[];S.hist=null;S.rech=null;G.poner(null);$("v").innerHTML="";$("quien").textContent="";$("app").hidden=true;$("entrar").hidden=false;$("em").textContent=m;$("clave").value="";$("eb").disabled=false}
+async function abrir(){const uid=JSON.parse(atob(S.ses.a.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub,[u]=await api("usuarios?select=id,nombre,rol,empresa_id&id=eq."+encodeURIComponent(uid));
+ if(!u)return salir("Tu usuario no tiene acceso a ninguna empresa. Habla con el administrador.");if(u.rol==="asesor")return salir("Este panel es para jefes y gerentes. Usa Cierro en tu celular.");
+ S.yo=u;const [em]=await api("empresas?select=nombre");$("emp").textContent=em?.nombre||"";$("quien").innerHTML=`<b>${e(u.nombre)}</b><br><span class="sec">${e(ROL[u.rol])}</span>`;$("entrar").hidden=true;$("app").hidden=false;$("v").innerHTML='<p class="sec">Cargando…</p>';await cargar()}
+async function salir(m=""){const t=S.ses?.a;fuera(m);if(t)try{await http("/auth/v1/logout?scope=local",{method:"POST",headers:{Authorization:"Bearer "+t}})}catch{}}
+/* trae lo pendiente y lo resuelto en los últimos 60 días */
+async function cargar(){const g=++S.gen,d=new Date(Date.now()-60*864e5).toISOString(),C="select=id,pedido_id,motivo,detalle,estado,solicitada_en,resuelta_por_nombre,resuelta_en,comentario";
+ const [p,r,us]=await Promise.all([api(`autorizaciones?${C}&estado=eq.pendiente&order=solicitada_en.asc&limit=500`),api(`autorizaciones?${C}&estado=neq.pendiente&solicitada_en=gte.${d}&order=solicitada_en.desc&limit=500`),api("usuarios?select=id,nombre")]);
+ const ids=[...new Set([...p,...r].map(x=>x.pedido_id))],ped=new Map,nom=new Map(us.map(u=>[u.id,u.nombre]));
+ for(let i=0;i<ids.length;i+=60){const q=ids.slice(i,i+60).map(x=>'"'+x.replace(/["\\]/g,"\\$&")+'"').join(",");for(const x of await api("pedidos?select=id,asesor_id,cliente,fecha,total,estado,autorizacion,datos&id=in."+encodeURIComponent("("+q+")")))ped.set(x.id,x)}
+ const cas=new Map;for(const a of[...p,...r]){const x=ped.get(a.pedido_id);if(!x)continue;const an=a.motivo==="anulacion",k=an?"a|"+a.id:"p|"+x.id;cas.has(k)||cas.set(k,{k,an,x,ase:nom.get(x.asesor_id)||"",as:[]});cas.get(k).as.push(a)}
+ let h=S.hist;if(S.vista==="hist")h=await api("historial?select=en,usuario_nombre,accion,pedido_id,detalle&order=en.desc&limit=200");
+ if(g!==S.gen||!S.yo)return;S.hist=h;S.cas=[...cas.values()].map(c=>({...c,est:c.as.some(a=>a.estado==="rechazada")?"rech":c.as.some(a=>a.estado==="pendiente")?"pend":c.as.some(a=>a.estado==="autorizada")?"auto":"nada"}));pintar()}
+const mia=c=>c.as.some(a=>a.estado==="pendiente"&&puedo(a.motivo));
+function motivo(a){const d=a.detalle||{},vb=d.vistoBueno?.por,ch=a.estado==="pendiente"?`<span class="chip al">Espera a ${e(ROL[DUENO(a.motivo)].toLowerCase())}</span>`:a.estado==="autorizada"?`<span class="chip">Autorizado · ${e(a.resuelta_por_nombre)} · ${e(hora(a.resuelta_en))}</span>`:a.estado==="rechazada"?`<span class="chip cr">Rechazado · ${e(a.resuelta_por_nombre)} · ${e(hora(a.resuelta_en))}</span>`:'<span class="chip gr">Ya no hizo falta</span>';
+ const mas=a.motivo==="anulacion"?`Motivo del asesor: ${d.motivo||"sin motivo"}`:[d.facturas?`${d.facturas} factura${d.facturas===1?"":"s"} vencida${d.facturas===1?"":"s"}`:"",d.dias?`hace ${d.dias} días`:"",d.valor?`por ${pesos(d.valor)}`:"",vb?`Visto bueno que reporta el asesor: ${vb}${d.vistoBueno.medio?" ("+d.vistoBueno.medio+")":""}`:""].filter(Boolean).join(" · ");
+ return`<div class="mot"><b>${e(MOT[a.motivo])}</b>${ch}${mas?`<span class="sec peq" style="flex-basis:100%">${e(mas)}</span>`:""}${a.comentario?`<span class="peq" style="flex-basis:100%">“${e(a.comentario)}”</span>`:""}</div>`}
+function caso(c){const x=c.x,d=x.datos||{},L=Array.isArray(d.lineas)?d.lineas:[],m=mia(c),r=S.rech===c.k;
+ return`<article class="tarjeta ${S.foco===x.id?"destaca":""}" data-k="${e(c.k)}"><div class="entre"><div><h2>${e(x.cliente)}</h2><span class="sec peq">${e(c.ase)} · pedido del ${e(dia(x.fecha))}${d.oc?" · OC "+e(d.oc):""}</span></div><span class="num">${pesos(x.total)}</span></div>
+ ${x.estado==="anulado"&&!c.an?'<span class="chip cr" style="align-self:flex-start">Pedido anulado</span>':""}${c.as.map(motivo).join("")}
+ <details><summary>Ver el pedido (${L.length} producto${L.length===1?"":"s"})</summary>${L.map(p=>`<div class="lin"><span>${e(p.cantidad)} × ${e(p.descripcion||p.codigo)} <span class="sec peq">${e(p.codigo)}</span></span></div>`).join("")}${d.despacho?`<p class="nota"><b>Entrega:</b> ${e(d.despacho.entrega)}<br><b>Despacho:</b> ${e(d.despacho.nota)}</p>`:""}</details>
+ ${!m?"":r?`<label>¿Por qué lo rechazas? El asesor lo verá.<textarea id="com" rows="2" maxlength="300">${e(S.com)}</textarea></label><div class="acc"><button class="btn peligro" data-r="rechazada">Confirmar rechazo</button><button class="btn" data-no>Cancelar</button></div>`:`<div class="acc"><button class="btn primario" data-r="autorizada">${c.an?"Autorizar anulación":"Autorizar"}</button><button class="btn peligro" data-rech>Rechazar</button></div>`}</article>`}
+function pintar(){const n=S.cas.filter(mia).length,ger=["gerente","administrador"].includes(S.yo.rol);$("nav").innerHTML=[["aut","Autorizaciones",n],...(ger?[["hist","Historial",0]]:[])].map(([k,t,c])=>`<button data-v="${k}" ${S.vista===k?'aria-current="page"':""}>${t}${c?`<span class="cuenta">${c}</span>`:""}</button>`).join("");document.title=(n?`(${n}) `:"")+"Cierro · Panel de control";
+ const cab=(t,p)=>`<div class="cab"><div><h1>${t}</h1><p class="sec">${p}</p></div><button class="btn" data-act>Actualizar</button></div>`;
+ if(S.vista==="hist"){$("v").innerHTML=cab("Historial","Quién hizo qué y cuándo. No se puede borrar desde el panel.")+`<div class="tarjeta" style="gap:0">${(S.hist||[]).map(h=>{const c=S.cas.find(c=>c.x.id===h.pedido_id);return`<div class="lin"><span><b>${e(h.usuario_nombre)}</b> · ${e({"autorizada pedido":"autorizó un pedido","rechazada pedido":"rechazó un pedido","autorizada anulacion":"autorizó una anulación","rechazada anulacion":"rechazó una anulación","recibir pedido":"envió un pedido","anular pedido":"anuló un pedido","pedir anulación":"pidió anular un pedido"}[h.accion]||h.accion)}${c?" de "+e(c.x.cliente):""}${h.detalle?.motivos?`<br><span class="sec peq">${e(h.detalle.motivos.map(m=>MOT[m]||m).join(", "))}${h.detalle.comentario?" · “"+e(h.detalle.comentario)+"”":""}</span>`:""}</span><span class="sec peq num">${e(hora(h.en))}</span></div>`}).join("")||'<p class="sec">Aún no hay movimientos.</p>'}</div>`;return}
+ const T=[["pend","Pendientes"],["auto","Autorizados"],["rech","Rechazados"]],L=S.cas.filter(c=>c.est===S.tab).sort((a,b)=>(b.x.id===S.foco)-(a.x.id===S.foco)||(S.tab==="pend"?mia(b)-mia(a):0));
+ $("v").innerHTML=cab("Autorizaciones",n?`Tienes ${n} por resolver.`:"No tienes nada por resolver.")+`<div class="pest" role="group" aria-label="Estado">${T.map(([k,t])=>`<button data-t="${k}" aria-pressed="${S.tab===k}">${t} (${S.cas.filter(c=>c.est===k).length})</button>`).join("")}</div><div class="lista">${L.map(caso).join("")||'<div class="tarjeta sec">No hay nada en esta lista.</div>'}</div>`}
+let tt;function aviso(t,mal){document.querySelector(".toast")?.remove();if(!t)return;const d=document.createElement("div");d.className="toast"+(mal?" mal":"");d.setAttribute("role","status");d.textContent=t;document.body.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),4500)}
+const seguro=async f=>{try{return await f()}catch(x){if(x.c!=="ses")aviso(x.message,1)}};
+$("f").addEventListener("submit",async ev=>{ev.preventDefault();$("eb").disabled=true;$("em").textContent="";try{sesion(await http("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("correo").value.trim(),password:$("clave").value})}));$("clave").value="";await abrir()}catch(x){if(x.c!=="ses")fuera(/invalid.*credentials/i.test(x.message+x.c)?"El correo o la clave no son correctos.":x.s===429?"Demasiados intentos. Espera unos minutos.":x.message)}finally{$("eb").disabled=false}});
+$("salir").addEventListener("click",()=>salir());
+$("nav").addEventListener("click",ev=>{const b=ev.target.closest("[data-v]");if(b){S.vista=b.dataset.v;S.rech=null;seguro(cargar)}});
+$("v").addEventListener("input",ev=>{if(ev.target.id==="com")S.com=ev.target.value});
+$("v").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;if(d.t){S.tab=d.t;S.rech=null;return pintar()}if("act"in d){b.disabled=true;await seguro(cargar);b.disabled=false;return}
+ const c=S.cas.find(c=>c.k===b.closest("[data-k]")?.dataset.k);if(!c)return;if("rech"in d){S.rech=c.k;S.com="";pintar();$("com")?.focus();return}if("no"in d){S.rech=null;return pintar()}
+ if(d.r){const com=d.r==="rechazada"?S.com.trim():"";if(d.r==="rechazada"&&com.length<3)return aviso("Escribe por qué lo rechazas.",1);for(const z of b.closest("article").querySelectorAll("button"))z.disabled=true;
+  await seguro(async()=>{const r=await api("rpc/resolver",{method:"POST",body:JSON.stringify({p_pedido:c.x.id,p_tipo:c.an?"anulacion":"pedido",p_decision:d.r,p_comentario:com})});S.rech=null;aviso(d.r==="rechazada"?"Rechazado. El asesor verá el motivo.":c.an?"Anulación autorizada.":r.autorizacion==="pendiente"?"Autorizaste tu parte. Falta el otro jefe.":"Pedido autorizado.")});await seguro(cargar)}});
+/* se actualiza solo cada minuto, sin interrumpir a quien está escribiendo un rechazo */
+const solo=()=>{if(S.yo&&!document.hidden&&!S.rech&&!document.querySelector("article details[open]"))seguro(cargar)};setInterval(solo,6e4);document.addEventListener("visibilitychange",solo);
+if(S.ses)abrir().catch(x=>{if(x.c!=="ses")fuera(x.message)});else $("entrar").hidden=false;
+})();
+</script></body></html>
